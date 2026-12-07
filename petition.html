@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>One Step a Year Petition - HFFA Local 1463 Maui Division</title>
+  <meta name="description" content="Maui Fire Fighters: sign the member support petition for a one step a year pay ladder." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/petition.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the petition</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Maui Fire Fighters:<br>One Step a Year</h1>
+      <div class="org">HFFA Local 1463 &middot; Maui Division</div>
+      <p class="tagline">A member support petition from Tanner Mosher, Maui Division Chair. It is not a contract vote. It shows the Managing Director that members support a pay step ladder where you move up one step each year.</p>
+    </div>
+  </header>
+
+  <main id="main" class="container page-body">
+
+    <section class="card" aria-labelledby="why-h">
+      <h2 id="why-h">What the step ladder does</h2>
+      <p class="pt-note">Estimates, base pay only.</p>
+      <ol class="pt-list">
+        <li>About 243 of 316 filled positions move up on the first day. Their average raise is about $10,614 a year. No one moves down.</li>
+        <li>You reach your rank's top step much sooner. FF I and FF II in 5 years instead of 16. Drivers by year 8 instead of 22. Captains by year 12 instead of 28.</li>
+        <li>Even with the caps, every rank earns more base pay over a 25-year career: about $80,556 more for FF I, $86,016 for FF II, $237,072 for drivers and $403,188 for Captains.</li>
+        <li>If anyone would come out behind, we have told the Managing Director several times that they would be grandfathered in and stay on the current ladder.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="sign-h">
+      <h2 id="sign-h">Sign the petition</h2>
+      <form id="pt-form" novalidate>
+        <div class="pt-field">
+          <label for="pt-first">First name</label>
+          <input id="pt-first" name="first" type="text" autocomplete="given-name" maxlength="40" required aria-describedby="pt-error" />
+        </div>
+        <div class="pt-field">
+          <label for="pt-last">Last name</label>
+          <input id="pt-last" name="last" type="text" autocomplete="family-name" maxlength="40" required aria-describedby="pt-error" />
+        </div>
+        <fieldset class="pt-field">
+          <legend>Do you support a one step a year ladder?</legend>
+          <div class="pt-choices">
+            <label class="pt-choice"><input type="radio" name="answer" value="yes" required /> <span>Yes</span></label>
+            <label class="pt-choice"><input type="radio" name="answer" value="no" /> <span>No</span></label>
+          </div>
+        </fieldset>
+        <p class="pt-disclose">If you sign Yes, your name shows in the supporter list on this page. A No is counted but your name is not shown. Your name and answer may also be shown to the Managing Director. Sign one time only.</p>
+        <p id="pt-error" class="pt-error" role="alert"></p>
+        <button id="pt-submit" type="submit" class="btn btn-primary btn-large">Sign the petition</button>
+      </form>
+      <div id="pt-done" class="pt-done" hidden tabindex="-1">
+        <h3>Mahalo, your name is in.</h3>
+        <p>Please pass this page to your crew and your shift. Every signature counts.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tally-h">
+      <h2 id="tally-h">Live tally</h2>
+      <div class="pt-tally">
+        <div id="pt-pie" class="pt-pie" role="img" aria-label="Loading the tally"></div>
+        <div class="pt-legend">
+          <p id="pt-status" aria-live="polite">Loading the tally...</p>
+          <ul>
+            <li><span class="pt-swatch pt-swatch-yes" aria-hidden="true"></span>Yes: <strong id="pt-yes">0</strong> <span id="pt-yes-pct"></span></li>
+            <li><span class="pt-swatch pt-swatch-no" aria-hidden="true"></span>No: <strong id="pt-no">0</strong> <span id="pt-no-pct"></span></li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="pt-sup-h">Supporters</h3>
+      <ol id="pt-supporters" class="pt-supporters"></ol>
+    </section>
+
+  </main>
+  <footer class="pt-foot">Questions? Call or text Tanner Mosher, Maui Division Chair.<br>HFFA Local 1463 &middot; Maui Division</footer>
+
+  <script src="js/petition.js"></script>
+</body>
+</html>

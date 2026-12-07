@@ -1,0 +1,62 @@
+/* Petition page only. Theme tokens come from style.css. */
+:root { --yes: #0E7490; --no: #5B6B80; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 10;
+  background: #fff; color: var(--navy); padding: 10px 14px; border-radius: var(--radius-sm); font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+.site-header h1 { font-family: var(--font-head); }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--teal); outline-offset: 2px;
+}
+
+.pt-note { font-size: 13px; color: var(--body); margin-bottom: 8px; }
+.pt-list { padding-left: 20px; display: grid; gap: 10px; }
+.pt-list li { font-size: 15px; color: var(--text); line-height: 1.6; }
+
+.pt-field { margin-bottom: 16px; border: 0; }
+.pt-field label, .pt-field legend {
+  display: block; font-weight: 700; color: var(--navy); font-size: 15px; margin-bottom: 6px;
+}
+.pt-choices { display: flex; gap: 10px; }
+.pt-field .pt-choice {
+  flex: 1; display: flex; align-items: center; gap: 10px; cursor: pointer;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 13px 15px;
+  background: var(--input-bg); font-weight: 600; color: var(--text); margin: 0;
+}
+.pt-choice input { width: 20px; height: 20px; flex: none; accent-color: var(--navy); }
+.pt-choice:has(input:checked) { border-color: var(--navy); background: #fff; }
+
+.pt-disclose { font-size: 13px; color: var(--body); line-height: 1.6; margin-bottom: 12px; }
+.pt-error { color: #A93226; font-weight: 600; font-size: 14px; min-height: 1px; margin-bottom: 8px; }
+.pt-error:empty { margin: 0; }
+#pt-submit { margin: 4px 0 0; }
+
+.pt-done h3 { font-family: var(--font-head); font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+.pt-done p { color: var(--body); }
+.pt-done:focus { outline: none; }
+
+.pt-tally { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.pt-pie {
+  width: 160px; height: 160px; border-radius: 50%; flex: none;
+  background: var(--lgray); border: 1.5px solid var(--border);
+}
+.pt-legend { flex: 1; min-width: 180px; }
+.pt-legend p { font-size: 14px; color: var(--body); margin-bottom: 8px; }
+.pt-legend ul { list-style: none; display: grid; gap: 6px; font-size: 16px; color: var(--text); }
+.pt-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -2px; }
+.pt-swatch-yes { background: var(--yes); }
+.pt-swatch-no { background: var(--no); }
+
+.pt-sup-h { font-family: var(--font-head); font-size: 16px; color: var(--navy); margin: 18px 0 8px; }
+.pt-supporters {
+  padding-left: 22px; columns: 2; column-gap: 24px; font-size: 14px; color: var(--text);
+}
+.pt-supporters li { break-inside: avoid; padding: 2px 0; }
+@media (max-width: 480px) { .pt-supporters { columns: 1; } .pt-tally { justify-content: center; } }
+
+.pt-foot { text-align: center; font-size: 13px; color: var(--body); padding: 0 20px 40px; margin-top: -32px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
