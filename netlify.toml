@@ -14,5 +14,17 @@
   to = "https://plan.mauifirepulse.com/"
   status = 301
 
+# The member support page moved off the word "petition" (2026-12-07).
+# 301 the old paths so links already shared keep working.
+[[redirects]]
+  from = "/petition"
+  to = "/support"
+  status = 301
+
+[[redirects]]
+  from = "/petition.html"
+  to = "/support"
+  status = 301
+
 [functions]
   node_bundler = "esbuild"
