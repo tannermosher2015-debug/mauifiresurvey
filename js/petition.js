@@ -17,15 +17,15 @@
       ? "conic-gradient(var(--yes) 0deg " + yesDeg + "deg, var(--no) " + yesDeg + "deg 360deg)"
       : "";
     pie.setAttribute("aria-label", total
-      ? "Pie chart: " + t.yes + " Yes and " + t.no + " No out of " + total + " signatures"
-      : "Pie chart: no signatures yet");
+      ? "Pie chart: " + t.yes + " Yes and " + t.no + " No out of " + total + " answers"
+      : "Pie chart: no answers yet");
     document.getElementById("pt-yes").textContent = t.yes;
     document.getElementById("pt-no").textContent = t.no;
     document.getElementById("pt-yes-pct").textContent = pct(t.yes, total);
     document.getElementById("pt-no-pct").textContent = pct(t.no, total);
     document.getElementById("pt-status").textContent = total
-      ? total + (total === 1 ? " signature so far." : " signatures so far.")
-      : "No signatures yet. Be the first.";
+      ? total + (total === 1 ? " voice so far." : " voices so far.")
+      : "No voices yet. Be the first.";
     var list = document.getElementById("pt-supporters");
     list.textContent = "";
     (t.supporters || []).forEach(function (name) {
@@ -61,7 +61,7 @@
     if (!first || !last) { err.textContent = "Please enter your first and last name."; return; }
     if (!picked) { err.textContent = "Please pick Yes or No."; return; }
     btn.disabled = true;
-    btn.textContent = "Signing...";
+    btn.textContent = "Sending...";
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -69,19 +69,19 @@
     })
       .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
       .then(function (res) {
-        if (!res.ok) throw new Error(res.body.error || "Could not save your signature. Please try again.");
+        if (!res.ok) throw new Error(res.body.error || "Could not save your answer. Please try again.");
         localStorage.setItem(DONE_KEY, "1");
         render(res.body);
         showDone();
         if (res.body.already) {
-          done.querySelector("h3").textContent = "That name already signed.";
-          done.querySelector("p").textContent = "Each name counts one time. Your first signature stands.";
+          done.querySelector("h3").textContent = "That name is already in.";
+          done.querySelector("p").textContent = "Each name counts one time. Your first answer stands.";
         }
       })
       .catch(function (e2) {
         err.textContent = e2.message;
         btn.disabled = false;
-        btn.textContent = "Sign the petition";
+        btn.textContent = "Count me in";
       });
   });
 

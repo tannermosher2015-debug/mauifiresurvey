@@ -91,7 +91,7 @@ exports.handler = async (event) => {
     const count = await redis("INCR", rlKey);
     if (count === 1) await redis("EXPIRE", rlKey, RL_WINDOW);
     if (typeof count === "number" && count > RL_LIMIT) {
-      return json(429, headers, { error: "Too many signatures from this network. Please try again later." });
+      return json(429, headers, { error: "Too many answers from this network. Please try again later." });
     }
   } catch (e) {
     console.error("Petition rate-limit check failed:", e);
@@ -105,7 +105,7 @@ exports.handler = async (event) => {
     return json(200, headers, { ...result, already: set !== "OK" });
   } catch (err) {
     console.error("Petition submit error:", err);
-    return json(500, headers, { error: "Could not save your signature. Please try again." });
+    return json(500, headers, { error: "Could not save your answer. Please try again." });
   }
 };
 
