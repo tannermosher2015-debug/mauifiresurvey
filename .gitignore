@@ -10,3 +10,6 @@ graphify-out/
 # would be served live. Same reason as frontline-website, hffa-site,
 # early-bird-coffee and maui-food-truck-websites. Keep this line.
 CLAUDE.md
+
+# Generated at deploy time with the Upstash secret (Hostinger PHP API). Never commit.
+api/_config.php
