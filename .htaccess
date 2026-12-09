@@ -1,0 +1,14 @@
+Header always set Strict-Transport-Security "max-age=31536000"
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.mauifirepulse\.com$ [NC]
+RewriteRule ^(.*)$ https://mauifirepulse.com/$1 [R=301,L]
+RewriteRule ^api/_(lib|config)\.php$ - [F,L]
+# The old Netlify functions answered at /api/<name>; the PHP port keeps those URLs
+RewriteRule ^api/(submit|results|petition)/?$ api/$1.php [L,QSA]
+# Redirects carried over from netlify.toml
+RewriteRule ^division-plan\.html$ https://plan.mauifirepulse.com/ [R=301,L]
+RewriteRule ^petition(\.html)?$ /support [R=301,L]
+# Netlify served /page for page.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
