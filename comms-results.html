@@ -13,6 +13,11 @@
     .cs-hero h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(34px, 7vw, 48px); line-height: 1.02; text-wrap: balance; margin-bottom: 10px; }
     .cs-total { display: flex; align-items: baseline; gap: 10px; color: #D5DEEA; font-size: 17px; }
     .cs-total b { font-family: var(--font-head); font-size: 44px; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+    .cs-sub { color: #D5DEEA; font-size: 17px; line-height: 1.5; max-width: 46ch; margin-bottom: 18px; }
+    .cs-take { display: inline-block; margin-top: 18px; padding: 12px 20px; border-radius: var(--radius-sm); background: #fff; color: var(--navy); font-weight: 800; text-decoration: none; }
+    .cs-take[hidden] { display: none; }
+    .cs-take:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .mine { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: var(--teal); color: #fff; font-size: 12px; font-weight: 800; vertical-align: 2px; }
     .cs-main { max-width: 640px; margin: 0 auto; padding: 34px 16px 60px; }
     .cs-block + .cs-block { margin-top: 40px; }
     .cs-q { font-family: var(--font-head); font-weight: 700; font-size: clamp(24px, 5vw, 28px); line-height: 1.15; color: var(--navy); text-wrap: balance; margin-bottom: 14px; }
@@ -32,12 +37,21 @@
 </head>
 <body>
   <header class="cs-hero"><div class="cs-wrap">
-    <h1>Survey results</h1>
+    <h1 id="title">Survey results</h1>
+    <p class="cs-sub" id="sub" hidden></p>
     <div class="cs-total"><b id="total">0</b><span>members answered</span></div>
+    <a class="cs-take" id="take" href="comms-survey.html" hidden>Take the survey</a>
   </div></header>
   <main class="cs-main" id="main"><div class="empty">Loading...</div></main>
   <script>
     const SECTIONS = [["commsPref", "How do you want to hear from your union rep?"], ["focusPick", "What should your Division focus on most?"]];
+    const done = localStorage.getItem("r4r_done_comms") === "1";
+    let mine = {}; try { mine = JSON.parse(localStorage.getItem("r4r_comms_mine") || "{}"); } catch {}
+    if (new URLSearchParams(location.search).get("thanks") === "1" && done) {
+      document.getElementById("title").textContent = "Mahalo! Your answer is in.";
+      const sub = document.getElementById("sub"); sub.textContent = "Anonymous. Here is how members have answered so far. Come back to this page any time."; sub.hidden = false;
+    }
+    if (!done) document.getElementById("take").hidden = false;
     const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     async function load() {
       const main = document.getElementById("main");
@@ -52,7 +66,7 @@
           const top = rows[0].count;
           return `<section class="cs-block"><h2 class="cs-q">${esc(q)}</h2>` + rows.map(r => {
             const p = Math.round(100 * r.count / n);
-            return `<div class="row${r.count === top ? " lead" : ""}"><div class="row-top"><span class="row-label">${esc(r.label)}</span><span class="row-num">${r.count} <span>(${p}%)</span></span></div><div class="bar" role="img" aria-label="${p} percent"><i style="width:${p}%"></i></div></div>`;
+            return `<div class="row${r.count === top ? " lead" : ""}"><div class="row-top"><span class="row-label">${esc(r.label)}${mine[f] === r.label ? '<span class="mine">Your pick</span>' : ""}</span><span class="row-num">${r.count} <span>(${p}%)</span></span></div><div class="bar" role="img" aria-label="${p} percent"><i style="width:${p}%"></i></div></div>`;
           }).join("") + "</section>";
         }).join("") + `<p class="note">Percent is out of ${n} answers. Anonymous. Updates every 30 seconds.</p>`;
       } catch { main.innerHTML = '<div class="err">Could not load results. Try again in a minute.</div>'; }

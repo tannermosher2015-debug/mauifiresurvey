@@ -108,7 +108,7 @@
     const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
     const btn = $("#submit-btn");
     if (localStorage.getItem(DONE_KEY) === "1") {
-      $("#main").innerHTML = '<div class="cs-done"><h2 class="cs-q">You already answered</h2><p class="cs-hint">This device has already submitted. Mahalo!</p><a href="index.html">Back to portal</a></div>';
+      $("#main").innerHTML = '<div class="cs-done"><h2 class="cs-q">You already answered</h2><p class="cs-hint">This device has already submitted. Mahalo!</p><a href="comms-results.html">See how members answered</a></div>';
       $(".cs-foot").style.display = "none";
     } else {
     function refresh() {
@@ -127,7 +127,8 @@
         if (res.status === 429) throw new Error("rate");
         if (!res.ok) throw new Error("failed");
         localStorage.setItem(DONE_KEY, "1");
-        window.location.href = "thanks-comms.html";
+        localStorage.setItem("r4r_comms_mine", JSON.stringify({ commsPref: body.commsPref, focusPick: body.focusPick }));
+        window.location.href = "comms-results.html?thanks=1";
       } catch (e) {
         btn.textContent = "Submit"; btn.disabled = false;
         $("#err").textContent = e.message === "rate"
