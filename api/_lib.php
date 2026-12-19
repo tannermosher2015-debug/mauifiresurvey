@@ -75,5 +75,5 @@ function read_body($max) {
 const COMMS_OPTIONS = [
   'commsPref' => ['HFFA email newsletter', 'Mass text from the union rep', 'WhatsApp Maui Division chat', 'Any of these is fine'],
   'focusPick' => ['Wages and step progression', 'Medical and post-retirement benefits', "Cancer coverage and workers' comp",
-                  'Staffing, equipment and crew safety', 'Housing and cost of living on Maui', 'Other'],
+                  'Staffing, equipment and crew safety', 'Housing help for Maui firefighters', 'Other'],
 ];
