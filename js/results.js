@@ -46,14 +46,24 @@ async function loadResults() {
   }
 }
 
+function emptyCard() {
+  return `<div class="card empty-results">
+    <h2>No answers yet</h2>
+    <p>Results show up here as soon as members answer. Be the first.</p>
+    <a class="btn btn-primary" href="survey.html">Ranked survey</a>
+    <a class="btn btn-teal" href="ff1-survey.html">Firefighter I survey</a>
+  </div>`;
+}
+
 function renderAll() {
   document.getElementById("count-ranked").textContent = rankedAgg.n;
   document.getElementById("count-ff1").textContent    = ff1Agg.n;
   document.getElementById("count-total").textContent  = rankedAgg.n + ff1Agg.n;
+  if (rankedAgg.n + ff1Agg.n === 0) { document.getElementById("results-container").innerHTML = emptyCard(); return; }
   document.getElementById("results-container").innerHTML = [
-    renderPriorityComparison(),
-    renderSurveyBlocks("Ranked Member Results", RANKED_SECTIONS, rankedAgg, false),
-    renderSurveyBlocks("Firefighter I Results", FF1_SECTIONS, ff1Agg, true),
+    rankedAgg.priorities.n3 + ff1Agg.priorities.n3 > 0 ? renderPriorityComparison() : "",
+    rankedAgg.n ? renderSurveyBlocks("Ranked Member Results", RANKED_SECTIONS, rankedAgg, false) : "",
+    ff1Agg.n ? renderSurveyBlocks("Firefighter I Results", FF1_SECTIONS, ff1Agg, true) : "",
   ].join("");
 }
 
@@ -70,8 +80,8 @@ function renderPriorityComparison() {
     const rPct = rN > 0 ? Math.round((rCount / rN) * 100) : 0;
     const fPct = fN > 0 ? Math.round((fCount / fN) * 100) : 0;
     const [r1, r2, r3] = rankCounts(rankedAgg, item), [f1, f2, f3] = rankCounts(ff1Agg, item);
-    const rankBreakdownR = rCount > 0 ? `<span style="font-size:11px;color:rgba(255,255,255,0.6);margin-left:8px">#1:${r1} #2:${r2} #3:${r3}</span>` : "";
-    const rankBreakdownF = fCount > 0 ? `<span style="font-size:11px;color:rgba(255,255,255,0.6);margin-left:8px">#1:${f1} #2:${f2} #3:${f3}</span>` : "";
+    const rankBreakdownR = rCount > 0 ? `<span style="font-size:11px;color:var(--light);font-weight:500;margin-left:8px">#1:${r1} #2:${r2} #3:${r3}</span>` : "";
+    const rankBreakdownF = fCount > 0 ? `<span style="font-size:11px;color:var(--light);font-weight:500;margin-left:8px">#1:${f1} #2:${f2} #3:${f3}</span>` : "";
     return `
       <div class="priority-row">
         <div class="priority-name">${item}</div>
@@ -111,7 +121,7 @@ function renderSurveyBlocks(header, sections, agg, isFF1) {
   ).join("");
   return `<div style="margin-bottom:4px">
     <div style="background:${color};color:#fff;padding:10px 18px;font-size:13px;font-weight:800;border-radius:10px 10px 0 0;margin-bottom:2px">
-      ${header}<span style="font-weight:400;opacity:0.65;font-size:12px"> — ${agg.n} response${agg.n !== 1 ? "s" : ""}</span>
+      ${header}<span style="font-weight:400;opacity:0.92;font-size:12px"> — ${agg.n} response${agg.n !== 1 ? "s" : ""}</span>
     </div></div>${blocks}`;
 }
 

@@ -15,7 +15,7 @@
   --card:    #FFFFFF;
   --text:    #1E293B;
   --body:    #4A5568;
-  --light:   #7A8FA6;
+  --light:   #566A82;
   --border:  #D8E0EA;
   --lgray:   #EFF2F6;
   --input-bg:#F7F9FC;
@@ -187,7 +187,7 @@ textarea { resize: vertical; line-height: 1.65; }
 .chart-count .of-total { font-weight: 400; color: var(--light); font-size: 11px; }
 .chart-count.zero { color: var(--red); font-weight: 800; }
 .chart-note { font-size: 11px; color: var(--light); font-style: italic; padding-left: 64px; margin-top: 3px; line-height: 1.4; }
-.chart-row-zero .chart-note { color: #E57373; }
+.chart-row-zero .chart-note { color: #B03A2E; }
 .chart-legend { background: var(--lgray); padding: 7px 14px; display: flex; gap: 16px; flex-wrap: wrap; }
 .chart-legend span { font-size: 11px; color: var(--light); }
 
@@ -314,7 +314,13 @@ textarea { resize: vertical; line-height: 1.65; }
 .summary-card.ff1-card    { background: var(--teal); }
 .summary-card.total-card-sm { background: #374151; }
 .summary-number { font-family: var(--font-head); font-size: 38px; font-weight: 900; line-height: 1; }
-.summary-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); margin-top: 4px; }
+.summary-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.92); margin-top: 4px; }
+.summary-card { min-width: 0; }
+@media (max-width: 360px) {
+  .summary-strip { gap: 8px; }
+  .summary-card { padding: 14px 10px; }
+  .summary-label { font-size: 11px; overflow-wrap: anywhere; }
+}
 
 .refresh-btn {
   background: rgba(255,255,255,0.1); border: none; color: #fff; border-radius: 8px;
@@ -501,3 +507,9 @@ textarea { resize: vertical; line-height: 1.65; }
 .rating-btn.selected { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 800; }
 .ff1-survey .rating-btn:hover { border-color: var(--teal); }
 .ff1-survey .rating-btn.selected { background: var(--teal); border-color: var(--teal); }
+
+/* Empty results */
+.empty-results { text-align: center; padding: 36px 24px; }
+.empty-results h2 { font-family: var(--font-head); font-size: 24px; color: var(--navy); margin-bottom: 8px; }
+.empty-results p { color: var(--body); margin-bottom: 18px; }
+.empty-results .btn { display: inline-block; margin: 4px 6px; text-decoration: none; }
