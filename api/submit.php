@@ -18,6 +18,7 @@ const ALLOWED_FIELDS = [
   'taExperience', 'taDoubleStandard', 'policyFairness', 'voiceWeight', 'comfortSpeakingUp',
   'ff1Change', 'ff1Comments',
   'apparatus', 'priorities',
+  'commsPref', 'commsComment',
 ];
 
 function sanitize($body) {
@@ -33,7 +34,7 @@ function sanitize($body) {
 
 $body = read_body(20000);
 $type = $body['surveyType'] ?? null;
-if ($type !== 'ranked' && $type !== 'ff1') out(400, ['error' => 'Invalid surveyType']);
+if (!in_array($type, ['ranked', 'ff1', 'comms'], true)) out(400, ['error' => 'Invalid surveyType']);
 
 try {
     if (rate_limited('r4r:rl:', 'mfd:', 8, 3600)) out(429, ['error' => 'Too many submissions from this network. Please try again later.']);

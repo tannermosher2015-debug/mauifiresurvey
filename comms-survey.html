@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Should Your Union Rep Reach You? - HFFA Local 1463</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/gate.js"></script>
+</head>
+<body>
+  <div class="survey-wrapper">
+    <div class="survey-header">
+      <div class="container">
+        <h2>How should we reach you?</h2>
+        <p class="section-subtitle">One question. Whatever most members pick becomes the official way your Maui Division union rep sends out information. Anonymous.</p>
+      </div>
+    </div>
+    <div id="survey-body" class="survey-body">
+      <div class="container" style="padding-bottom:20px">
+        <div class="q-card">
+          <p class="q-text" id="q-label">Which do you prefer for union updates?<span class="q-required"> *</span></p>
+          <div class="pill-group" role="group" aria-labelledby="q-label">
+            <button class="pill-btn" data-val="HFFA email newsletter">HFFA email newsletter</button>
+            <button class="pill-btn" data-val="Mass text from the union rep">Mass text from the union rep</button>
+            <button class="pill-btn" data-val="WhatsApp Maui Division chat">WhatsApp Maui Division chat</button>
+          </div>
+        </div>
+        <div class="q-card">
+          <label class="q-text" for="comment">Anything else about how you want to hear from us? (optional)</label>
+          <textarea id="comment" rows="3" maxlength="2000" placeholder="Optional..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="survey-nav">
+      <div class="container">
+        <button id="submit-btn" class="btn btn-teal" style="flex:1" disabled>Submit</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const DONE_KEY = "r4r_done_comms";
+    const answers = { surveyType: "comms" };
+    const btn = document.getElementById("submit-btn");
+    if (localStorage.getItem(DONE_KEY) === "1") {
+      document.getElementById("survey-body").innerHTML = '<div class="card" style="margin:18px auto;max-width:520px;text-align:center"><h2>You already answered</h2><p>This device has already submitted. Thank you.</p><a href="index.html">Back to portal</a></div>';
+      document.querySelector(".survey-nav").style.display = "none";
+    }
+    document.querySelectorAll(".pill-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".pill-btn").forEach(x => x.classList.remove("selected"));
+      b.classList.add("selected"); answers.commsPref = b.dataset.val; btn.disabled = false;
+    }));
+    btn.addEventListener("click", async () => {
+      answers.commsComment = document.getElementById("comment").value;
+      btn.textContent = "Submitting..."; btn.disabled = true;
+      try {
+        const res = await fetch("/api/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(answers) });
+        if (res.status === 429) throw new Error("rate");
+        if (!res.ok) throw new Error("failed");
+        localStorage.setItem(DONE_KEY, "1");
+        window.location.href = "thanks-comms.html";
+      } catch (e) {
+        btn.textContent = "Submit"; btn.disabled = false;
+        alert(e.message === "rate" ? "Too many submissions from this network right now. Please try again later." : "There was an error submitting. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>

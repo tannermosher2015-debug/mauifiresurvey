@@ -29,7 +29,12 @@ const FF1_SECTIONS = [
   { title: "Open Feedback — Firefighter Is", isText:true, groups: [{ field:"ff1Change", label:"What change would make the biggest difference for FF Is?" },{ field:"ff1Comments", label:"Additional comments" }] }
 ];
 
-let rankedData = [], ff1Data = [];
+const COMMS_SECTIONS = [
+  { title: "How members want to be reached", groups: [{ field:"commsPref", label:"Preferred way to hear from your union rep" }] },
+  { title: "Comments", isText:true, groups: [{ field:"commsComment", label:"Anything else about communication" }] }
+];
+
+let rankedData = [], ff1Data = [], commsData = [];
 
 document.addEventListener("DOMContentLoaded", () => { loadResults(); setInterval(loadResults, 60000); });
 
@@ -39,7 +44,7 @@ async function loadResults() {
     if (res.status === 401) { window.location.replace("index.html"); return; }
     if (!res.ok) throw new Error("failed");
     const data = await res.json();
-    rankedData = data.ranked || []; ff1Data = data.ff1 || [];
+    rankedData = data.ranked || []; ff1Data = data.ff1 || []; commsData = data.comms || [];
     renderAll();
     document.getElementById("last-updated").textContent = "Last updated: " + new Date().toLocaleTimeString();
   } catch {
@@ -55,6 +60,7 @@ function renderAll() {
     renderPriorityComparison(),
     renderSurveyBlocks("Ranked Member Results", RANKED_SECTIONS, rankedData, false),
     renderSurveyBlocks("Firefighter I Results", FF1_SECTIONS, ff1Data, true),
+    renderSurveyBlocks("Communication Preference", COMMS_SECTIONS, commsData, false),
   ].join("");
 }
 

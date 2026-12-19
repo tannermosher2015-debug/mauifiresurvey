@@ -22,8 +22,8 @@ function fetch_by_prefix($p) {
 }
 
 try {
-    $ranked = fetch_by_prefix('ranked'); $ff1 = fetch_by_prefix('ff1');
-    out(200, ['ranked' => $ranked, 'ff1' => $ff1, 'totalRanked' => count($ranked), 'totalFF1' => count($ff1), 'total' => count($ranked) + count($ff1)]);
+    $ranked = fetch_by_prefix('ranked'); $ff1 = fetch_by_prefix('ff1'); $comms = fetch_by_prefix('comms');
+    out(200, ['ranked' => $ranked, 'ff1' => $ff1, 'comms' => $comms, 'totalRanked' => count($ranked), 'totalFF1' => count($ff1), 'total' => count($ranked) + count($ff1)]);
 } catch (Throwable $e) {
     error_log('Results error: ' . $e->getMessage());
     out(500, ['error' => 'Could not load results. Please try again.']);
