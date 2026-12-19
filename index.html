@@ -3,73 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Member Survey - HFFA Local 1463 Maui Division</title>
+  <meta name="robots" content="noindex" />
+  <title>Maui Division Surveys - HFFA Local 1463</title>
+  <meta name="description" content="Your voice shapes what we work on. Pick a survey. Always anonymous." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HFFA Local 1463 Maui Division" />
+  <meta property="og:title" content="Maui Division Surveys" />
+  <meta property="og:description" content="Your voice shapes what we work on. Pick a survey. Always anonymous." />
+  <meta property="og:image" content="https://mauifirepulse.com/og/home.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://mauifirepulse.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--bg); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+    .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; padding: 44px 0 48px; border-bottom: 4px solid var(--red); }
+    .hero h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(36px, 7vw, 54px); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; margin-bottom: 12px; }
+    .hero p { color: #D5DEEA; font-size: 18px; line-height: 1.5; max-width: 50ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; padding: 36px 0 8px; }
+    .sv { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 2px rgba(22,32,53,.06), 0 4px 12px rgba(22,32,53,.06); display: flex; flex-direction: column; transition: border-color .18s, box-shadow .18s; }
+    .sv:hover { border-color: var(--teal); box-shadow: 0 2px 4px rgba(22,32,53,.08), 0 10px 24px rgba(22,32,53,.12); }
+    .sv-main { display: block; color: inherit; text-decoration: none; flex: 1; }
+    .sv-main:focus-visible, .sv-res:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; }
+    .sv img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; background: var(--navy); }
+    .sv-body { padding: 18px 20px 20px; }
+    .sv-badge { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border-radius: 99px; background: var(--red); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .sv h2 { font-family: var(--font-head); font-weight: 700; font-size: 26px; line-height: 1.12; color: var(--navy); text-wrap: balance; margin-bottom: 6px; }
+    .sv p { font-size: 15px; line-height: 1.5; color: var(--body); margin-bottom: 12px; }
+    .sv-meta { font-size: 14px; font-weight: 700; color: var(--teal); }
+    .sv-res { display: block; padding: 12px 20px; border-top: 1px solid var(--border); background: var(--lgray); color: var(--navy); font-weight: 700; font-size: 15px; text-decoration: none; }
+    .sv-res:hover { text-decoration: underline; }
+    .more { margin-top: 28px; font-size: 15px; color: var(--body); }
+    .more a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .hidden { display: none; }
+    @media (prefers-reduced-motion: reduce) { .sv { transition: none; } }
+  </style>
 </head>
 <body>
 
-  <!-- ── PASSWORD GATE ── -->
-  <div id="gate" class="gate-wrapper">
-    <div class="gate-header">
-      <div class="badge">Maui Fire Department Members</div>
-      <h1>Member Survey<br>Portal</h1>
-      <div class="org" style="margin-top:8px">HFFA Local 1463 · Maui Division</div>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Maui Division surveys</h1>
+      <p>HFFA Local 1463 · Maui Division. Pick a survey. Your voice shapes what we work on, and every survey is anonymous.</p>
     </div>
-    <div class="gate-body">
-      <div class="card">
-        <h2>Member Access</h2>
-        <p>This survey portal is for Maui Fire Department members. Enter your member password to continue.</p>
-        <input type="password" id="pw-input" placeholder="Enter member password" onkeydown="if(event.key==='Enter') checkPw()" />
-        <div id="pw-error" class="error-msg hidden">Incorrect password. Please try again.</div>
-        <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="checkPw()">
-          Access Portal →
-        </button>
-        <p style="text-align:center;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border);font-size:13px;color:var(--body)">
-          Public resource: <a href="https://wages.mauifirepulse.com" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px">The Firefighter Wage Gap →</a>
-        </p>
-      </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="grid">
+      <article class="sv">
+        <a class="sv-main" href="comms-survey.html">
+          <img src="og/comms.png" width="1200" height="630" alt="" loading="lazy" />
+          <div class="sv-body">
+            <span class="sv-badge">New</span><h2>How should we reach you?</h2>
+            <p>Two quick questions: how you want to hear from your union rep, and what the Division should put first.</p>
+            <span class="sv-meta">About 1 minute</span>
+          </div>
+        </a>
+        <a class="sv-res" href="comms-results.html">See results</a>
+      </article>
+      <article class="sv">
+        <a class="sv-main" href="survey.html">
+          <img src="og/ranked.png" width="1200" height="630" alt="" loading="lazy" />
+          <div class="sv-body">
+            <h2>Ranked Members Survey</h2>
+            <p>Firefighter II, FF III and Captain: R4R hours, the apparatus restriction, the TA double standard and proposed changes.</p>
+            <span class="sv-meta">About 5 minutes</span>
+          </div>
+        </a>
+      </article>
+      <article class="sv">
+        <a class="sv-main" href="ff1-survey.html">
+          <img src="og/ff1.png" width="1200" height="630" alt="" loading="lazy" />
+          <div class="sv-body">
+            <h2>Firefighter I Survey</h2>
+            <p>Your experience with R4R, crew safety, relocations, and whether the policy accounts for you.</p>
+            <span class="sv-meta">About 5 minutes</span>
+          </div>
+        </a>
+      </article>
+      <article class="sv">
+        <a class="sv-main" href="support.html">
+          <img src="og/support.png" width="1200" height="630" alt="" loading="lazy" />
+          <div class="sv-body">
+            <h2>One Step a Year: Add your voice</h2>
+            <p>Maui Fire Fighters standing together for a one step a year pay ladder.</p>
+            <span class="sv-meta">About 30 seconds</span>
+          </div>
+        </a>
+      </article>
     </div>
-  </div>
 
-  <!-- ── HOME (after auth) ── -->
-  <div id="main" class="hidden">
+    <p class="more">Also public: <a href="https://wages.mauifirepulse.com" target="_blank" rel="noopener">The Firefighter Wage Gap</a></p>
 
-    <nav class="portal-nav" aria-label="Survey portal">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="survey.html">Ranked Survey</a>
-      <a href="ff1-survey.html">FF I Survey</a>
-      <a href="results.html">Live Results</a>
-      <a href="survey_share.html">Share Results</a>
-      <a href="cba.html">CBA Reference</a>
-      <a href="https://wages.mauifirepulse.com" target="_blank" rel="noopener">Wage Gap</a>
-    </nav>
-
-    <header class="site-header">
-      <div class="container">
-        <div class="badge">All Members — Please Fill Out Your Survey</div>
-        <h1>Rank-for-Rank Recall<br>Member Surveys</h1>
-        <div class="org">HFFA Local 1463 · Maui Division</div>
-        <p class="tagline">R4R affects everyone — not just ranked members. Choose your survey below.</p>
-      </div>
-    </header>
-
-    <main class="container page-body">
-
-      <!-- Survey choices -->
-      <a href="survey.html" class="survey-choice survey-choice-ranked">
-        <div class="survey-choice-label">Ranked Members</div>
-        <div class="survey-choice-title">Firefighter II, FF III & Captain Survey →</div>
-        <div class="survey-choice-sub">R4R hours, the apparatus restriction, the TA double standard, and proposed changes.</div>
-      </a>
-
-      <a href="ff1-survey.html" class="survey-choice survey-choice-ff1">
-        <div class="survey-choice-label">Firefighter I</div>
-        <div class="survey-choice-title">Firefighter I Survey →</div>
-        <div class="survey-choice-sub">Your experience with R4R, crew safety, relocations, and whether the policy accounts for you.</div>
-      </a>
-
-      <!-- About section -->
-      <div class="card" style="margin-top:8px">
+    <div class="card" style="margin-top:44px">
         <h2>What these surveys are about</h2>
         <p>The CBA guarantees every ranked member 288 hours of R4R opportunity per fiscal year. The department's current policy restricts that recall to the same apparatus class only. Here is what that means in practice:</p>
 
@@ -89,14 +117,10 @@
         <p style="margin-top:4px"><a href="cba.html" style="color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px">Read the actual CBA language — R4R, Temporary Assignments & Substitution →</a></p>
       </div>
 
-      <div class="notice-box notice-blue">
-        <strong>Both surveys are completely anonymous.</strong> No names, badge numbers, or identifying information are collected or stored.
+    <div class="notice-box notice-blue">
+        <strong>Every survey here is completely anonymous.</strong> No names, badge numbers, or identifying information are collected or stored.
       </div>
-
-      <p class="meta-text">Each survey takes about 5 minutes · Results are visible to all members</p>
-
-    </main>
-  </div>
+  </main>
 
   <script>
     const APPARATUS = [
@@ -107,33 +131,6 @@
       { name: "Hazmat",  accessible: 0,  total: 1,  note: "No counterparts exist anywhere in the county", zero: true },
       { name: "Rescue",  accessible: 0,  total: 1,  note: "No counterparts exist anywhere in the county", zero: true },
     ];
-
-    async function checkPw() {
-      const val = document.getElementById("pw-input").value.trim();
-      const err = document.getElementById("pw-error");
-      try {
-        const res = await fetch("/api/results?check=1", { headers: { "x-member-pass": val } });
-        if (res.ok) {
-          sessionStorage.setItem("r4r_auth", "1");
-          sessionStorage.setItem("r4r_pass", val);
-          err.classList.add("hidden");
-          showMain();
-        } else {
-          err.textContent = "Incorrect password. Please try again.";
-          err.classList.remove("hidden");
-          document.getElementById("pw-input").classList.add("input-error");
-        }
-      } catch {
-        err.textContent = "Couldn't reach the server. Check your connection and try again.";
-        err.classList.remove("hidden");
-      }
-    }
-
-    function showMain() {
-      document.getElementById("gate").classList.add("hidden");
-      document.getElementById("main").classList.remove("hidden");
-      buildChart();
-    }
 
     function buildChart() {
       const MAX = 13;
@@ -155,7 +152,7 @@
       }).join("");
     }
 
-    if (sessionStorage.getItem("r4r_auth") === "1") showMain();
+    buildChart();
   </script>
 </body>
 </html>

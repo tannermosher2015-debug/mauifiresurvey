@@ -1,3 +1,9 @@
 # Member portal. Not for indexing.
+# Link-preview fetchers (texts, WhatsApp, Facebook) may read pages to build the preview card.
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: Twitterbot
+Allow: /
+
 User-agent: *
 Disallow: /

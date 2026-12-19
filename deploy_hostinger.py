@@ -7,7 +7,7 @@ import os, json, subprocess, tempfile, zipfile
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 SEC = os.path.join(os.path.expanduser("~"), ".secrets")
-SKIP = ("netlify/", "netlify.toml", ".gitignore", "deploy_hostinger.py", "CLAUDE.md")
+SKIP = ("netlify/", "netlify.toml", ".gitignore", "deploy_hostinger.py", "CLAUDE.md", "og-src/")
 
 def git(*a):
     return subprocess.run(["git", "-C", REPO, "-c", "core.autocrlf=false", *a], capture_output=True, check=True).stdout
