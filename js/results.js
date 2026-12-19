@@ -29,76 +29,49 @@ const FF1_SECTIONS = [
   { title: "Open Feedback — Firefighter Is", isText:true, groups: [{ field:"ff1Change", label:"What change would make the biggest difference for FF Is?" },{ field:"ff1Comments", label:"Additional comments" }] }
 ];
 
-const COMMS_SECTIONS = [
-  { title: "How members want to be reached", groups: [{ field:"commsPref", label:"Preferred way to hear from your union rep" }] },
-  { title: "Division focus", groups: [{ field:"focusPick", label:"What the Division should focus on most" }] },
-  { title: "Other focus ideas", isText:true, groups: [{ field:"focusOther", label:"Written in by members who picked Other" }] }
-];
-
-let rankedData = [], ff1Data = [], commsData = [];
+let rankedAgg = null, ff1Agg = null;
 
 document.addEventListener("DOMContentLoaded", () => { loadResults(); setInterval(loadResults, 60000); });
 
 async function loadResults() {
   try {
-    const res = await fetch("/api/results", { headers: { "x-member-pass": sessionStorage.getItem("r4r_pass") || "" } });
-    if (res.status === 401) { window.location.replace("index.html"); return; }
+    const res = await fetch("/api/r4r-results.php", { cache: "no-store" });
     if (!res.ok) throw new Error("failed");
     const data = await res.json();
-    rankedData = data.ranked || []; ff1Data = data.ff1 || []; commsData = data.comms || [];
+    rankedAgg = data.ranked; ff1Agg = data.ff1;
     renderAll();
     document.getElementById("last-updated").textContent = "Last updated: " + new Date().toLocaleTimeString();
   } catch {
-    document.getElementById("results-container").innerHTML = `<div class="card"><p style="color:var(--red)">Could not load results. Check Upstash env vars in Netlify.</p></div>`;
+    document.getElementById("results-container").innerHTML = `<div class="card"><p style="color:var(--red)">Could not load results. Try again in a minute.</p></div>`;
   }
 }
 
 function renderAll() {
-  document.getElementById("count-ranked").textContent = rankedData.length;
-  document.getElementById("count-ff1").textContent    = ff1Data.length;
-  document.getElementById("count-total").textContent  = rankedData.length + ff1Data.length;
+  document.getElementById("count-ranked").textContent = rankedAgg.n;
+  document.getElementById("count-ff1").textContent    = ff1Agg.n;
+  document.getElementById("count-total").textContent  = rankedAgg.n + ff1Agg.n;
   document.getElementById("results-container").innerHTML = [
     renderPriorityComparison(),
-    renderSurveyBlocks("Ranked Member Results", RANKED_SECTIONS, rankedData, false),
-    renderSurveyBlocks("Firefighter I Results", FF1_SECTIONS, ff1Data, true),
-    renderSurveyBlocks("Communication and Focus", COMMS_SECTIONS, commsData, false),
+    renderSurveyBlocks("Ranked Member Results", RANKED_SECTIONS, rankedAgg, false),
+    renderSurveyBlocks("Firefighter I Results", FF1_SECTIONS, ff1Agg, true),
   ].join("");
 }
 
 // ── Priority Top-3 Comparison ─────────────────────────────────────────────────
-function top3Count(responses, item) {
-  return responses.filter(r => Array.isArray(r.priorities) && r.priorities.includes(item)).length;
-}
-function top3RankCount(responses, item, rank) {
-  return responses.filter(r => Array.isArray(r.priorities) && r.priorities[rank] === item).length;
-}
+function rankCounts(agg, item) { return (agg.priorities.items || {})[item] || [0, 0, 0]; }
+function top3Count(agg, item) { return rankCounts(agg, item).reduce((a, b) => a + b, 0); }
 
 function renderPriorityComparison() {
-  const rN = rankedData.filter(r => Array.isArray(r.priorities) && r.priorities.length === 3).length;
-  const fN = ff1Data.filter(r => Array.isArray(r.priorities) && r.priorities.length === 3).length;
-
-  // Sort by combined top-3 inclusion
-  const sorted = [...PRIORITY_ITEMS].sort((a, b) => {
-    const aTotal = top3Count(rankedData, a) + top3Count(ff1Data, a);
-    const bTotal = top3Count(rankedData, b) + top3Count(ff1Data, b);
-    return bTotal - aTotal;
-  });
+  const rN = rankedAgg.priorities.n3, fN = ff1Agg.priorities.n3;
+  const sorted = [...PRIORITY_ITEMS].sort((a, b) => (top3Count(rankedAgg, b) + top3Count(ff1Agg, b)) - (top3Count(rankedAgg, a) + top3Count(ff1Agg, a)));
 
   const rows = sorted.map(item => {
-    const rCount = top3Count(rankedData, item);
-    const fCount = top3Count(ff1Data, item);
+    const rCount = top3Count(rankedAgg, item), fCount = top3Count(ff1Agg, item);
     const rPct = rN > 0 ? Math.round((rCount / rN) * 100) : 0;
     const fPct = fN > 0 ? Math.round((fCount / fN) * 100) : 0;
-    // Rank breakdown for ranked
-    const r1 = top3RankCount(rankedData, item, 0);
-    const r2 = top3RankCount(rankedData, item, 1);
-    const r3 = top3RankCount(rankedData, item, 2);
-    const f1 = top3RankCount(ff1Data, item, 0);
-    const f2 = top3RankCount(ff1Data, item, 1);
-    const f3 = top3RankCount(ff1Data, item, 2);
+    const [r1, r2, r3] = rankCounts(rankedAgg, item), [f1, f2, f3] = rankCounts(ff1Agg, item);
     const rankBreakdownR = rCount > 0 ? `<span style="font-size:11px;color:rgba(255,255,255,0.6);margin-left:8px">#1:${r1} #2:${r2} #3:${r3}</span>` : "";
     const rankBreakdownF = fCount > 0 ? `<span style="font-size:11px;color:rgba(255,255,255,0.6);margin-left:8px">#1:${f1} #2:${f2} #3:${f3}</span>` : "";
-
     return `
       <div class="priority-row">
         <div class="priority-name">${item}</div>
@@ -130,25 +103,21 @@ function renderPriorityComparison() {
 }
 
 // ── Survey Blocks ─────────────────────────────────────────────────────────────
-function renderSurveyBlocks(header, sections, responses, isFF1) {
+function renderSurveyBlocks(header, sections, agg, isFF1) {
   const color = isFF1 ? "var(--teal)" : "var(--navy)";
   const fillCls = isFF1 ? "bar-fill-teal" : "bar-fill-navy";
-  const textCls = isFF1 ? "ff1-response" : "";
-  const blocks = sections.map(sec => {
-    const content = sec.isText
-      ? sec.groups.map(g => renderTextGroup(g, responses, textCls)).join("")
-      : sec.groups.map(g => renderBarGroup(g, responses, responses.length, fillCls)).join("");
-    return `<div class="results-block"><div class="block-title" style="color:${color}">${sec.title}</div>${content}</div>`;
-  }).join("");
+  const blocks = sections.filter(sec => !sec.isText).map(sec =>
+    `<div class="results-block"><div class="block-title" style="color:${color}">${sec.title}</div>${sec.groups.map(g => renderBarGroup(g, agg, fillCls)).join("")}</div>`
+  ).join("");
   return `<div style="margin-bottom:4px">
     <div style="background:${color};color:#fff;padding:10px 18px;font-size:13px;font-weight:800;border-radius:10px 10px 0 0;margin-bottom:2px">
-      ${header}<span style="font-weight:400;opacity:0.65;font-size:12px"> — ${responses.length} response${responses.length!==1?"s":""}</span>
+      ${header}<span style="font-weight:400;opacity:0.65;font-size:12px"> — ${agg.n} response${agg.n !== 1 ? "s" : ""}</span>
     </div></div>${blocks}`;
 }
 
-function renderBarGroup(g, responses, n, fillCls) {
-  const counts = countField(g.field, responses);
-  const base = g.isMulti ? respondentCount(g.field, responses) : n;
+function renderBarGroup(g, agg, fillCls) {
+  const counts = Object.entries((agg.fields || {})[g.field] || {}).sort((a, b) => b[1] - a[1]);
+  const base = g.isMulti ? ((agg.answered || {})[g.field] || 0) : agg.n;
   const multiNote = g.isMulti ? `<span class="multi-note"> — select all that apply, % of ${base} respondents</span>` : "";
   const bars = counts.length === 0 ? `<p class="no-data">No responses yet</p>`
     : counts.map(([lbl, count]) => { const p = base > 0 ? Math.round((count/base)*100) : 0;
@@ -157,17 +126,4 @@ function renderBarGroup(g, responses, n, fillCls) {
   return `<div class="result-group"><div class="result-label">${g.label}${multiNote}</div>${bars}</div>`;
 }
 
-function renderTextGroup(g, responses, extraCls) {
-  const texts = responses.filter(r => r[g.field]).map(r => r[g.field]);
-  return `<div class="result-group"><div class="result-label">${g.label} <span style="font-weight:400;color:var(--light);font-size:11px">(${texts.length})</span></div>
-    ${texts.length === 0 ? `<p class="no-data">No responses yet</p>` : texts.map(t => `<div class="text-response ${extraCls}">${escHtml(t)}</div>`).join("")}
-  </div>`;
-}
-
-function countField(field, responses) {
-  const map = {};
-  responses.forEach(r => { const v = r[field]; if (!v) return; if (Array.isArray(v)) v.forEach(i => { map[i] = (map[i]||0)+1; }); else map[v] = (map[v]||0)+1; });
-  return Object.entries(map).sort((a,b) => b[1]-a[1]);
-}
-function respondentCount(field, responses) { return responses.filter(r => { const v = r[field]; return Array.isArray(v) ? v.length > 0 : !!v; }).length; }
 function escHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
