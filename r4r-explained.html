@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Rank-for-Rank Recall Explained - HFFA Local 1463</title>
+  <meta name="description" content="What the 288-hour Rank-for-Rank Recall guarantee means for Maui firefighters, and what the apparatus restriction changes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HFFA Local 1463 Maui Division" />
+  <meta property="og:title" content="Rank-for-Rank Recall, explained" />
+  <meta property="og:description" content="What the 288-hour guarantee means in practice, and what the apparatus restriction changes." />
+  <meta property="og:image" content="https://mauifirepulse.com/og/r4r.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://mauifirepulse.com/r4r-explained.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--bg); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+    .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; padding: 28px 0 40px; border-bottom: 4px solid var(--red); }
+    .hero .back { display: inline-block; margin-bottom: 22px; color: #D5DEEA; font-weight: 600; font-size: 15px; text-decoration: none; }
+    .hero .back:hover, .hero .back:focus-visible { color: #fff; text-decoration: underline; }
+    .hero h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(34px, 7vw, 50px); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; margin-bottom: 12px; }
+    .hero p { color: #D5DEEA; font-size: 18px; line-height: 1.5; max-width: 52ch; }
+    .go { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 8px; }
+    .go .btn { display: inline-block; text-decoration: none; flex: 1 1 220px; text-align: center; }
+    .cba-link { display: block; margin-top: 16px; padding: 14px 16px; border: 2px solid var(--border); border-radius: var(--radius-sm); background: var(--lgray); color: var(--navy); font-weight: 700; text-decoration: none; }
+    .cba-link:hover { border-color: var(--teal); }
+    .cba-link:focus-visible, .hero .back:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+    .hero .back:focus-visible { outline-color: #fff; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <a class="back" href="index.html">&larr; All surveys</a>
+      <h1>Rank-for-Rank Recall, explained</h1>
+      <p>What the 288-hour guarantee means for Maui firefighters, and how far it actually reaches.</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="card" style="margin-top:32px">
+        <h2>What it means in practice</h2>
+        <p>The CBA guarantees every ranked member 288 hours of R4R opportunity per fiscal year. The department's current policy restricts that recall to the same apparatus class only. Here is what that means in practice:</p>
+
+        <div class="apparatus-chart">
+          <div class="chart-header">
+            <span>Apparatus</span>
+            <span>Accessible R4R Counterparts</span>
+          </div>
+          <div id="chart-rows"></div>
+          <div class="chart-legend">
+            <span><strong style="color:var(--navy)">Bold</strong> = accessible under current restriction</span>
+            <span style="color:var(--light)">/ total = exists but impractical</span>
+          </div>
+        </div>
+
+        <p>Nearly every FF III and Captain was trained through engine companies at some point. A FF I can TA to FF III on almost any apparatus. R4R affects the whole crew — including FF Is who may be relocated when ranked members work back-12 shifts. Both voices matter.</p>
+      </div>
+
+    <a class="cba-link" href="cba.html">Read the actual CBA language: R4R, Temporary Assignments and Substitution &rarr;</a>
+
+    <div class="go">
+      <a class="btn btn-primary" href="survey.html">Take the Ranked Members survey</a>
+      <a class="btn btn-teal" href="ff1-survey.html">Take the Firefighter I survey</a>
+    </div>
+
+    <p class="meta-text" style="text-align:left;margin:14px 0 32px">Both surveys are anonymous. No names or badge numbers are collected.</p>
+  </main>
+
+  <script>
+    const APPARATUS = [
+      { name: "Engine",  accessible: 13, total: 14, note: null, zero: false },
+      { name: "Tanker",  accessible: 3,  total: 7,  note: "3 at remote/off-island stations (Hana, Lanai, Molokai)", zero: false },
+      { name: "BC Aid",  accessible: 5,  total: 6,  note: "Split 3 per battalion", zero: false },
+      { name: "Ladder",  accessible: 1,  total: 2,  note: "Single counterpart on the other side of the island", zero: false },
+      { name: "Hazmat",  accessible: 0,  total: 1,  note: "No counterparts exist anywhere in the county", zero: true },
+      { name: "Rescue",  accessible: 0,  total: 1,  note: "No counterparts exist anywhere in the county", zero: true },
+    ];
+
+    function buildChart() {
+      const MAX = 13;
+      document.getElementById("chart-rows").innerHTML = APPARATUS.map((d) => {
+        const pct   = d.accessible === 0 ? 2 : Math.round((d.accessible / MAX) * 100);
+        const color = d.accessible === 0 ? "#C0392B" : "#162035";
+        const opacity = d.accessible === 0 ? "0.35" : "1";
+        const countHtml = d.accessible === 0
+          ? `<span style="color:var(--red);font-weight:700">0</span>`
+          : `<strong>${d.accessible}</strong><span class="of-total"> / ${d.total - 1}</span>`;
+        return `<div class="chart-row ${d.zero ? "chart-row-zero" : ""}">
+          <div class="chart-row-inner">
+            <div class="chart-label">${d.name}</div>
+            <div class="chart-bar-wrap"><div class="chart-bar" style="width:${pct}%;background:${color};opacity:${opacity}"></div></div>
+            <div class="chart-count ${d.zero ? "zero" : ""}">${countHtml}</div>
+          </div>
+          ${d.note ? `<div class="chart-note">${d.note}</div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    buildChart();
+  </script>
+</body>
+</html>

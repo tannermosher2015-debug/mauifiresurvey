@@ -38,7 +38,7 @@
     .sv-meta { font-size: 14px; font-weight: 700; color: var(--teal); }
     .sv-res { display: block; padding: 12px 20px; border-top: 1px solid var(--border); background: var(--lgray); color: var(--navy); font-weight: 700; font-size: 15px; text-decoration: none; }
     .sv-res:hover { text-decoration: underline; }
-    .more { margin-top: 28px; font-size: 15px; color: var(--body); }
+    .more { margin: 28px 0 20px; font-size: 15px; color: var(--body); }
     .more a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .hidden { display: none; }
     @media (prefers-reduced-motion: reduce) { .sv { transition: none; } }
@@ -101,64 +101,12 @@
       </article>
     </div>
 
-    <p class="more">Also public: <a href="https://wages.mauifirepulse.com" target="_blank" rel="noopener">The Firefighter Wage Gap</a></p>
-
-    <div class="card" style="margin-top:44px">
-        <h2>What these surveys are about</h2>
-        <p>The CBA guarantees every ranked member 288 hours of R4R opportunity per fiscal year. The department's current policy restricts that recall to the same apparatus class only. Here is what that means in practice:</p>
-
-        <div class="apparatus-chart">
-          <div class="chart-header">
-            <span>Apparatus</span>
-            <span>Accessible R4R Counterparts</span>
-          </div>
-          <div id="chart-rows"></div>
-          <div class="chart-legend">
-            <span><strong style="color:var(--navy)">Bold</strong> = accessible under current restriction</span>
-            <span style="color:var(--light)">/ total = exists but impractical</span>
-          </div>
-        </div>
-
-        <p>Nearly every FF III and Captain was trained through engine companies at some point. A FF I can TA to FF III on almost any apparatus. R4R affects the whole crew — including FF Is who may be relocated when ranked members work back-12 shifts. Both voices matter.</p>
-        <p style="margin-top:4px"><a href="cba.html" style="color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px">Read the actual CBA language — R4R, Temporary Assignments & Substitution →</a></p>
-      </div>
+    <p class="more">Also: <a href="r4r-explained.html">Rank-for-Rank Recall, explained</a> &middot; <a href="cba.html">CBA reference</a> &middot; <a href="https://wages.mauifirepulse.com" target="_blank" rel="noopener">The Firefighter Wage Gap</a></p>
 
     <div class="notice-box notice-blue">
-        <strong>Every survey here is completely anonymous.</strong> No names, badge numbers, or identifying information are collected or stored.
-      </div>
+      <strong>Every survey here is completely anonymous.</strong> No names, badge numbers, or identifying information are collected or stored.
+    </div>
   </main>
 
-  <script>
-    const APPARATUS = [
-      { name: "Engine",  accessible: 13, total: 14, note: null, zero: false },
-      { name: "Tanker",  accessible: 3,  total: 7,  note: "3 at remote/off-island stations (Hana, Lanai, Molokai)", zero: false },
-      { name: "BC Aid",  accessible: 5,  total: 6,  note: "Split 3 per battalion", zero: false },
-      { name: "Ladder",  accessible: 1,  total: 2,  note: "Single counterpart on the other side of the island", zero: false },
-      { name: "Hazmat",  accessible: 0,  total: 1,  note: "No counterparts exist anywhere in the county", zero: true },
-      { name: "Rescue",  accessible: 0,  total: 1,  note: "No counterparts exist anywhere in the county", zero: true },
-    ];
-
-    function buildChart() {
-      const MAX = 13;
-      document.getElementById("chart-rows").innerHTML = APPARATUS.map((d) => {
-        const pct   = d.accessible === 0 ? 2 : Math.round((d.accessible / MAX) * 100);
-        const color = d.accessible === 0 ? "#C0392B" : "#162035";
-        const opacity = d.accessible === 0 ? "0.35" : "1";
-        const countHtml = d.accessible === 0
-          ? `<span style="color:var(--red);font-weight:700">0</span>`
-          : `<strong>${d.accessible}</strong><span class="of-total"> / ${d.total - 1}</span>`;
-        return `<div class="chart-row ${d.zero ? "chart-row-zero" : ""}">
-          <div class="chart-row-inner">
-            <div class="chart-label">${d.name}</div>
-            <div class="chart-bar-wrap"><div class="chart-bar" style="width:${pct}%;background:${color};opacity:${opacity}"></div></div>
-            <div class="chart-count ${d.zero ? "zero" : ""}">${countHtml}</div>
-          </div>
-          ${d.note ? `<div class="chart-note">${d.note}</div>` : ""}
-        </div>`;
-      }).join("");
-    }
-
-    buildChart();
-  </script>
 </body>
 </html>
