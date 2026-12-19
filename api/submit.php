@@ -21,6 +21,13 @@ const ALLOWED_FIELDS = [
   'commsPref', 'focusPick', 'focusOther',
 ];
 
+// comms survey: answers must be one of the literal options on comms-survey.html (no password on that page).
+const COMMS_OPTIONS = [
+  'commsPref' => ['HFFA email newsletter', 'Mass text from the union rep', 'WhatsApp Maui Division chat'],
+  'focusPick' => ['Wages and step progression', 'Better medical and post-retirement benefits', "Cancer coverage and workers' comp",
+                  'Staffing, equipment and crew safety', 'Housing and cost of living on Maui', 'Other'],
+];
+
 function sanitize($body) {
     $o = [];
     foreach ($body as $k => $v) {
@@ -35,6 +42,9 @@ function sanitize($body) {
 $body = read_body(20000);
 $type = $body['surveyType'] ?? null;
 if (!in_array($type, ['ranked', 'ff1', 'comms'], true)) out(400, ['error' => 'Invalid surveyType']);
+if ($type === 'comms') {
+    foreach (COMMS_OPTIONS as $f => $ok) if (!in_array($body[$f] ?? null, $ok, true)) out(400, ['error' => 'Invalid answer']);
+}
 
 try {
     if (rate_limited('r4r:rl:', 'mfd:', 8, 3600)) out(429, ['error' => 'Too many submissions from this network. Please try again later.']);
@@ -47,6 +57,7 @@ try {
     $rand = substr(base_convert(bin2hex(random_bytes(6)), 16, 36), 0, 8);
     $key = 'r4r:' . $type . ':' . (int)round(microtime(true) * 1000) . '_' . $rand;
     $rec = sanitize($body); $rec['surveyType'] = $type; $rec['ts'] = iso_now();
+    if ($type === 'comms') { if (($rec['focusPick'] ?? '') === 'Other') $rec['focusOther'] = mb_substr($rec['focusOther'] ?? '', 0, 500); else unset($rec['focusOther']); }
     redis('SET', $key, json_encode($rec, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     out(200, ['success' => true]);
 } catch (Throwable $e) {
