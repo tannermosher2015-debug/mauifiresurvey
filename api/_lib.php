@@ -70,3 +70,10 @@ function read_body($max) {
     if (!is_array($b)) out(400, ['error' => 'Invalid JSON']);
     return $b;
 }
+
+// comms survey: answers must be one of the literal options on comms-survey.html (no password on that page).
+const COMMS_OPTIONS = [
+  'commsPref' => ['HFFA email newsletter', 'Mass text from the union rep', 'WhatsApp Maui Division chat', 'Any of these is fine'],
+  'focusPick' => ['Wages and step progression', 'Medical and post-retirement benefits', "Cancer coverage and workers' comp",
+                  'Staffing, equipment and crew safety', 'Housing and cost of living on Maui', 'Other'],
+];
