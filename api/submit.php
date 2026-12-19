@@ -18,7 +18,7 @@ const ALLOWED_FIELDS = [
   'taExperience', 'taDoubleStandard', 'policyFairness', 'voiceWeight', 'comfortSpeakingUp',
   'ff1Change', 'ff1Comments',
   'apparatus', 'priorities',
-  'commsPref', 'commsComment',
+  'commsPref', 'focusPick', 'focusOther',
 ];
 
 function sanitize($body) {

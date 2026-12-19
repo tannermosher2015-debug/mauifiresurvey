@@ -31,7 +31,8 @@ const FF1_SECTIONS = [
 
 const COMMS_SECTIONS = [
   { title: "How members want to be reached", groups: [{ field:"commsPref", label:"Preferred way to hear from your union rep" }] },
-  { title: "Comments", isText:true, groups: [{ field:"commsComment", label:"Anything else about communication" }] }
+  { title: "Division focus", groups: [{ field:"focusPick", label:"What the Division should focus on most" }] },
+  { title: "Other focus ideas", isText:true, groups: [{ field:"focusOther", label:"Written in by members who picked Other" }] }
 ];
 
 let rankedData = [], ff1Data = [], commsData = [];
@@ -60,7 +61,7 @@ function renderAll() {
     renderPriorityComparison(),
     renderSurveyBlocks("Ranked Member Results", RANKED_SECTIONS, rankedData, false),
     renderSurveyBlocks("Firefighter I Results", FF1_SECTIONS, ff1Data, true),
-    renderSurveyBlocks("Communication Preference", COMMS_SECTIONS, commsData, false),
+    renderSurveyBlocks("Communication and Focus", COMMS_SECTIONS, commsData, false),
   ].join("");
 }
 

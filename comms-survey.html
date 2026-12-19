@@ -3,57 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How Should Your Union Rep Reach You? - HFFA Local 1463</title>
+  <title>Two Quick Questions - HFFA Local 1463 Maui Division</title>
   <link rel="stylesheet" href="css/style.css" />
   <script src="js/gate.js"></script>
+  <style>
+    body { background: var(--bg); }
+    .cs-hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; padding: 34px 20px 64px; border-bottom: 4px solid var(--red); }
+    .cs-wrap { max-width: 640px; margin: 0 auto; }
+    .cs-kicker { font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #FCA5A5; margin-bottom: 8px; }
+    .cs-hero h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1.05; margin-bottom: 10px; }
+    .cs-hero p { color: #CBD5E1; font-size: 16px; line-height: 1.5; max-width: 52ch; }
+    .cs-main { max-width: 640px; margin: -40px auto 0; padding: 0 16px 120px; }
+    .cs-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 20px 20px; margin-bottom: 18px; border: 0; }
+    .cs-card legend { float: left; width: 100%; padding: 0; }
+    .cs-card legend + * { clear: both; }
+    .cs-qnum { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font-family: var(--font-head); font-weight: 800; font-size: 15px; margin-bottom: 10px; }
+    .cs-q { font-family: var(--font-head); font-weight: 700; font-size: 22px; line-height: 1.2; color: var(--navy); }
+    .cs-hint { font-size: 14px; color: var(--body); margin: 6px 0 16px; }
+    .cs-opt { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 10px; background: var(--input-bg); border: 2px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: border-color .15s, background .15s, transform .15s; min-height: 58px; }
+    .cs-opt:hover { border-color: #94A3B8; background: #F1F4F8; }
+    .cs-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .cs-icon { flex: 0 0 40px; height: 40px; display: grid; place-items: center; font-size: 22px; background: #fff; border-radius: 10px; box-shadow: var(--shadow-sm); }
+    .cs-label { flex: 1; font-weight: 600; font-size: 16px; color: var(--text); line-height: 1.3; }
+    .cs-check { flex: 0 0 24px; height: 24px; border-radius: 50%; border: 2px solid #94A3B8; background: #fff; display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 800; }
+    .cs-opt:has(input:checked) { border-color: var(--teal); background: var(--teal-bg); }
+    .cs-opt:has(input:checked) .cs-check { background: var(--teal); border-color: var(--teal); }
+    .cs-opt:has(input:checked) .cs-check::after { content: "\2713"; }
+    .cs-opt:has(input:focus-visible) { outline: 3px solid var(--navy); outline-offset: 2px; }
+    #other-wrap { display: none; margin: -2px 0 6px; }
+    #other-wrap.show { display: block; }
+    #other-wrap label { display: block; font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 6px; }
+    #other-text { width: 100%; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--text); background: #fff; border: 2px solid var(--teal); border-radius: var(--radius-sm); resize: vertical; }
+    #other-text:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+    .cs-foot { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgba(22,32,53,.08); }
+    .cs-foot .cs-wrap { display: flex; align-items: center; gap: 14px; }
+    #status { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--body); }
+    #submit-btn { flex: 1; padding: 15px; border: 0; border-radius: var(--radius-sm); font-family: var(--font-body); font-weight: 800; font-size: 17px; background: var(--teal); color: #fff; cursor: pointer; }
+    #submit-btn:disabled { background: #CBD5E1; color: #475569; cursor: default; }
+    #submit-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+    .cs-done { text-align: center; padding: 30px 10px; }
+    @media (prefers-reduced-motion: reduce) { .cs-opt { transition: none; } }
+  </style>
 </head>
 <body>
-  <div class="survey-wrapper">
-    <div class="survey-header">
-      <div class="container">
-        <h2>How should we reach you?</h2>
-        <p class="section-subtitle">One question. Whatever most members pick becomes the official way your Maui Division union rep sends out information. Anonymous.</p>
-      </div>
+  <header class="cs-hero">
+    <div class="cs-wrap">
+      <div class="cs-kicker">HFFA Local 1463 · Maui Division</div>
+      <h1>Two quick questions</h1>
+      <p>Your answers are anonymous and take under a minute. Whatever most members pick is what your union rep will follow.</p>
     </div>
-    <div id="survey-body" class="survey-body">
-      <div class="container" style="padding-bottom:20px">
-        <div class="q-card">
-          <p class="q-text" id="q-label">Which do you prefer for union updates?<span class="q-required"> *</span></p>
-          <div class="pill-group" role="group" aria-labelledby="q-label">
-            <button class="pill-btn" data-val="HFFA email newsletter">HFFA email newsletter</button>
-            <button class="pill-btn" data-val="Mass text from the union rep">Mass text from the union rep</button>
-            <button class="pill-btn" data-val="WhatsApp Maui Division chat">WhatsApp Maui Division chat</button>
-          </div>
+  </header>
+
+  <main class="cs-main" id="main">
+    <form id="f" novalidate>
+      <fieldset class="cs-card">
+        <legend><span class="cs-qnum" aria-hidden="true">1</span><br><span class="cs-q">How do you want to hear from your union rep?</span></legend>
+        <p class="cs-hint">Pick the one you like best.</p>
+        <label class="cs-opt"><input type="radio" name="commsPref" value="HFFA email newsletter"><span class="cs-icon" aria-hidden="true">✉️</span><span class="cs-label">HFFA email newsletter</span><span class="cs-check" aria-hidden="true"></span></label>
+        <label class="cs-opt"><input type="radio" name="commsPref" value="Mass text from the union rep"><span class="cs-icon" aria-hidden="true">💬</span><span class="cs-label">Mass text from the union rep</span><span class="cs-check" aria-hidden="true"></span></label>
+        <label class="cs-opt"><input type="radio" name="commsPref" value="WhatsApp Maui Division chat"><span class="cs-icon" aria-hidden="true">📱</span><span class="cs-label">WhatsApp Maui Division chat</span><span class="cs-check" aria-hidden="true"></span></label>
+      </fieldset>
+
+      <fieldset class="cs-card">
+        <legend><span class="cs-qnum" aria-hidden="true">2</span><br><span class="cs-q">What should your Division focus on most?</span></legend>
+        <p class="cs-hint">Pick the one that means the most to you.</p>
+        <label class="cs-opt"><input type="radio" name="focusPick" value="Wages and step progression"><span class="cs-icon" aria-hidden="true">💵</span><span class="cs-label">Wages and step progression</span><span class="cs-check" aria-hidden="true"></span></label>
+        <label class="cs-opt"><input type="radio" name="focusPick" value="Better medical and post-retirement benefits"><span class="cs-icon" aria-hidden="true">🩺</span><span class="cs-label">Better medical and post-retirement benefits</span><span class="cs-check" aria-hidden="true"></span></label>
+        <label class="cs-opt"><input type="radio" name="focusPick" value="Cancer coverage and workers' comp"><span class="cs-icon" aria-hidden="true">🎗️</span><span class="cs-label">Cancer coverage and workers' comp</span><span class="cs-check" aria-hidden="true"></span></label>
+        <label class="cs-opt"><input type="radio" name="focusPick" value="Staffing, equipment and crew safety"><span class="cs-icon" aria-hidden="true">🚒</span><span class="cs-label">Staffing, equipment and crew safety</span><span class="cs-check" aria-hidden="true"></span></label>
+        <label class="cs-opt"><input type="radio" name="focusPick" value="Housing and cost of living on Maui"><span class="cs-icon" aria-hidden="true">🏠</span><span class="cs-label">Housing and cost of living on Maui</span><span class="cs-check" aria-hidden="true"></span></label>
+        <label class="cs-opt"><input type="radio" name="focusPick" value="Other"><span class="cs-icon" aria-hidden="true">✍️</span><span class="cs-label">Other</span><span class="cs-check" aria-hidden="true"></span></label>
+        <div id="other-wrap">
+          <label for="other-text">Tell us what you think your Division should focus on</label>
+          <textarea id="other-text" rows="3" maxlength="500" placeholder="Type here..."></textarea>
         </div>
-        <div class="q-card">
-          <label class="q-text" for="comment">Anything else about how you want to hear from us? (optional)</label>
-          <textarea id="comment" rows="3" maxlength="2000" placeholder="Optional..."></textarea>
-        </div>
-      </div>
-    </div>
-    <div class="survey-nav">
-      <div class="container">
-        <button id="submit-btn" class="btn btn-teal" style="flex:1" disabled>Submit</button>
-      </div>
+      </fieldset>
+    </form>
+  </main>
+
+  <div class="cs-foot">
+    <div class="cs-wrap">
+      <span id="status" aria-live="polite">0 of 2 answered</span>
+      <button id="submit-btn" type="button" disabled>Submit</button>
     </div>
   </div>
+
   <script>
     const DONE_KEY = "r4r_done_comms";
-    const answers = { surveyType: "comms" };
-    const btn = document.getElementById("submit-btn");
+    const $ = s => document.querySelector(s);
+    const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+    const btn = $("#submit-btn");
     if (localStorage.getItem(DONE_KEY) === "1") {
-      document.getElementById("survey-body").innerHTML = '<div class="card" style="margin:18px auto;max-width:520px;text-align:center"><h2>You already answered</h2><p>This device has already submitted. Thank you.</p><a href="index.html">Back to portal</a></div>';
-      document.querySelector(".survey-nav").style.display = "none";
+      $("#main").innerHTML = '<div class="cs-card cs-done"><h2 class="cs-q">You already answered</h2><p class="cs-hint">This device has already submitted. Mahalo!</p><a href="index.html">Back to portal</a></div>';
+      $(".cs-foot").style.display = "none";
     }
-    document.querySelectorAll(".pill-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".pill-btn").forEach(x => x.classList.remove("selected"));
-      b.classList.add("selected"); answers.commsPref = b.dataset.val; btn.disabled = false;
-    }));
+    function refresh() {
+      const n = (val("commsPref") ? 1 : 0) + (val("focusPick") ? 1 : 0);
+      $("#status").textContent = n + " of 2 answered";
+      $("#other-wrap").classList.toggle("show", val("focusPick") === "Other");
+      btn.disabled = n < 2;
+    }
+    $("#f").addEventListener("change", refresh);
     btn.addEventListener("click", async () => {
-      answers.commsComment = document.getElementById("comment").value;
+      const body = { surveyType: "comms", commsPref: val("commsPref"), focusPick: val("focusPick") };
+      if (body.focusPick === "Other") body.focusOther = $("#other-text").value.trim();
       btn.textContent = "Submitting..."; btn.disabled = true;
       try {
-        const res = await fetch("/api/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(answers) });
+        const res = await fetch("/api/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
         if (res.status === 429) throw new Error("rate");
         if (!res.ok) throw new Error("failed");
         localStorage.setItem(DONE_KEY, "1");
