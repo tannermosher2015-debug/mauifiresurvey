@@ -23,8 +23,8 @@ const ALLOWED_FIELDS = [
 
 // comms survey: answers must be one of the literal options on comms-survey.html (no password on that page).
 const COMMS_OPTIONS = [
-  'commsPref' => ['HFFA email newsletter', 'Mass text from the union rep', 'WhatsApp Maui Division chat'],
-  'focusPick' => ['Wages and step progression', 'Better medical and post-retirement benefits', "Cancer coverage and workers' comp",
+  'commsPref' => ['HFFA email newsletter', 'Mass text from the union rep', 'WhatsApp Maui Division chat', 'Any of these is fine'],
+  'focusPick' => ['Wages and step progression', 'Medical and post-retirement benefits', "Cancer coverage and workers' comp",
                   'Staffing, equipment and crew safety', 'Housing and cost of living on Maui', 'Other'],
 ];
 
@@ -47,7 +47,8 @@ if ($type === 'comms') {
 }
 
 try {
-    if (rate_limited('r4r:rl:', 'mfd:', 8, 3600)) out(429, ['error' => 'Too many submissions from this network. Please try again later.']);
+    // comms: own bucket and a higher cap, because several members can share one station network.
+    if (rate_limited('r4r:rl:', $type === 'comms' ? 'mfd:comms:' : 'mfd:', $type === 'comms' ? 40 : 8, 3600)) out(429, ['error' => 'Too many submissions from this network. Please try again later.']);
 } catch (Throwable $e) {
     error_log('Rate-limit check failed (rejecting submission): ' . $e->getMessage());
     out(503, ['error' => 'Service temporarily unavailable. Please try again shortly.']);

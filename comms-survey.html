@@ -13,7 +13,7 @@
     .cs-hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; padding: 40px 0 44px; border-bottom: 4px solid var(--red); }
     .cs-hero h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(34px, 7vw, 48px); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; margin-bottom: 12px; }
     .cs-hero p { color: #D5DEEA; font-size: 17px; line-height: 1.5; max-width: 46ch; }
-    .cs-main { max-width: 640px; margin: 0 auto; padding: 34px 16px 140px; }
+    .cs-main { max-width: 640px; margin: 0 auto; padding: 34px 16px 180px; }
     .cs-q-block + .cs-q-block { margin-top: 44px; }
     .cs-q { font-family: var(--font-head); font-weight: 700; font-size: clamp(24px, 5vw, 28px); line-height: 1.15; color: var(--navy); text-wrap: balance; }
     .cs-hint { font-size: 15px; color: var(--body); margin: 6px 0 16px; }
@@ -42,6 +42,7 @@
     #submit-btn:hover:not(:disabled) { background: #0B5E75; }
     #submit-btn:disabled { background: #CBD5E1; color: #475569; cursor: default; }
     #submit-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+    .cs-err { max-width: 640px; margin: 0 auto 10px; padding: 0 16px; font-size: 15px; font-weight: 600; line-height: 1.4; color: #B91C1C; }
     .cs-done { text-align: center; padding: 30px 10px; }
     @media (prefers-reduced-motion: reduce) { .cs-opt, .cs-check, .cs-check svg, #submit-btn { transition: none !important; } }
   </style>
@@ -59,20 +60,25 @@
       <section class="cs-q-block" role="radiogroup" aria-labelledby="q1">
         <h2 class="cs-q" id="q1">How do you want to hear from your union rep?</h2>
         <p class="cs-hint">Pick the one you like best.</p>
+        <div class="cs-opts" data-shuffle>
         <label class="cs-opt"><input type="radio" name="commsPref" value="HFFA email newsletter"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="cs-label">HFFA email newsletter</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
         <label class="cs-opt"><input type="radio" name="commsPref" value="Mass text from the union rep"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><span class="cs-label">Mass text from the union rep</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
         <label class="cs-opt"><input type="radio" name="commsPref" value="WhatsApp Maui Division chat"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="cs-label">WhatsApp Maui Division chat</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+        <label class="cs-opt cs-last"><input type="radio" name="commsPref" value="Any of these is fine"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg></span><span class="cs-label">Any of these is fine</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+        </div>
       </section>
 
       <section class="cs-q-block" role="radiogroup" aria-labelledby="q2">
         <h2 class="cs-q" id="q2">What should your Division focus on most?</h2>
         <p class="cs-hint">Pick the one that means the most to you.</p>
+        <div class="cs-opts" data-shuffle>
         <label class="cs-opt"><input type="radio" name="focusPick" value="Wages and step progression"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><span class="cs-label">Wages and step progression</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
-        <label class="cs-opt"><input type="radio" name="focusPick" value="Better medical and post-retirement benefits"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><span class="cs-label">Better medical and post-retirement benefits</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+        <label class="cs-opt"><input type="radio" name="focusPick" value="Medical and post-retirement benefits"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><span class="cs-label">Medical and post-retirement benefits</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
         <label class="cs-opt"><input type="radio" name="focusPick" value="Cancer coverage and workers' comp"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11v6M9 14h6"/></svg></span><span class="cs-label">Cancer coverage and workers' comp</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
         <label class="cs-opt"><input type="radio" name="focusPick" value="Staffing, equipment and crew safety"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="cs-label">Staffing, equipment and crew safety</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
         <label class="cs-opt"><input type="radio" name="focusPick" value="Housing and cost of living on Maui"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg></span><span class="cs-label">Housing and cost of living on Maui</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
-        <label class="cs-opt"><input type="radio" name="focusPick" value="Other"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="cs-label">Other</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+        <label class="cs-opt cs-last"><input type="radio" name="focusPick" value="Other"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="cs-label">Other</span><span class="cs-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+        </div>
         <div id="other-wrap">
           <label for="other-text">Tell us what you think your Division should focus on</label>
           <textarea id="other-text" rows="3" maxlength="500" placeholder="Type here..."></textarea>
@@ -82,6 +88,7 @@
   </main>
 
   <div class="cs-foot">
+    <p id="err" class="cs-err" role="alert" hidden></p>
     <div class="cs-wrap">
       <span id="status" aria-live="polite">0 of 2 answered</span>
       <button id="submit-btn" type="button" disabled>Submit</button>
@@ -89,6 +96,13 @@
   </div>
 
   <script>
+    // Random order per visit so no option gets the first-place advantage; "Other" and "Any is fine" stay last.
+    document.querySelectorAll("[data-shuffle]").forEach(box => {
+      const last = [...box.querySelectorAll(".cs-last")];
+      const items = [...box.querySelectorAll(".cs-opt:not(.cs-last)")];
+      for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+      [...items, ...last].forEach(el => box.appendChild(el));
+    });
     const DONE_KEY = "r4r_done_comms";
     const $ = s => document.querySelector(s);
     const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
@@ -107,7 +121,7 @@
     btn.addEventListener("click", async () => {
       const body = { surveyType: "comms", commsPref: val("commsPref"), focusPick: val("focusPick") };
       if (body.focusPick === "Other") body.focusOther = $("#other-text").value.trim();
-      btn.textContent = "Submitting..."; btn.disabled = true;
+      btn.textContent = "Submitting..."; btn.disabled = true; $("#err").hidden = true;
       try {
         const res = await fetch("/api/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
         if (res.status === 429) throw new Error("rate");
@@ -116,7 +130,10 @@
         window.location.href = "thanks-comms.html";
       } catch (e) {
         btn.textContent = "Submit"; btn.disabled = false;
-        alert(e.message === "rate" ? "Too many submissions from this network right now. Please try again later." : "There was an error submitting. Please try again.");
+        $("#err").textContent = e.message === "rate"
+          ? "Too many answers came from this network. On station Wi-Fi? Switch to cellular data and tap Submit again."
+          : "Your answer did not send. Check your signal and tap Submit again. Your picks are still here.";
+        $("#err").hidden = false;
       }
     });
     }
